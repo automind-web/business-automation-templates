@@ -1,0 +1,46 @@
+{
+  "name": "AUTOMIND - Lead validation demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2a7431b-a617-4276-b80c-9282a5ae434f",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = [{lead_id:'demo-001',category:'sales'},{lead_id:'demo-001',category:'sales'},{lead_id:'demo-002',category:'unknown'},{category:'support'}];\nconst seen = new Set();\nreturn leads.map(lead => {let status; if(typeof lead.lead_id !== 'string' || !lead.lead_id.trim()) status='invalid'; else if(seen.has(lead.lead_id)) status='duplicate'; else {seen.add(lead.lead_id); status=['sales','support'].includes(lead.category) ? 'ready' : 'review';} return {json:{...lead,status}};});"
+      },
+      "id": "c838b9a3-c3ce-42e5-b56a-3ae6e56164b1",
+      "name": "Validate sample leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate sample leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
